@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global.pi</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#0f0a1e;color:#fff;margin:0;padding:24px;text-align:center}
+h1{color:#f5b301;font-size:42px;margin:20px 0 8px}
+p{color:#ddd;line-height:1.6}
+button{background:#f5b301;border:0;padding:14px 24px;border-radius:30px;font-size:17px;font-weight:bold}
+input{width:90%;max-width:480px;padding:14px;border-radius:30px;border:0;margin:24px 0;font-size:16px}
+.card{background:#1d1433;border:1px solid #3a2a63;border-radius:16px;padding:16px;margin:12px auto;max-width:520px;text-align:left}
+.card b{color:#f5b301;font-size:19px}
+</style>
+</head>
+<body>
+<h1>Global.pi</h1>
+<p>Discover Pi apps and services.<br>اكتشف تطبيقات وخدمات Pi بالعربي أو الإنجليزي.</p>
+<button onclick="login()">Sign in with Pi</button>
+<p id="user"></p>
+<input id="q" placeholder="Search apps... ابحث عن تطبيق" oninput="filterApps()">
+<div id="apps"></div>
+<script>
+Pi.init({version:"2.0"});
+const apps=[
+["Pi Browser","Access Pi apps and the Pi ecosystem."],
+["Pi Wallet","Send, receive and manage your Pi."],
+["Pi Chat","Chat with Pioneers around the world."],
+["Brainstorm","Find Pi projects and join a team."],
+["Pi KYC","Verify your identity for Mainnet."],
+["Develop","Build and publish your own Pi app."]
+];
+function show(list){
+document.getElementById("apps").innerHTML=list.map(a=>`<div class="card"><b>${a[0]}</b><p>${a[1]}</p></div>`).join("");
+}
+function filterApps(){
+const q=document.getElementById("q").value.toLowerCase();
+show(apps.filter(a=>(a[0]+a[1]).toLowerCase().includes(q)));
+}
+async function login(){
+try{
+const auth=await Pi.authenticate(["username"],function(){});
+document.getElementById("user").textContent="Welcome, "+auth.user.username;
+}catch(e){
+document.getElementById("user").textContent="Open this app inside Pi Browser to sign in.";
+}
+}
+show(apps);
+</script>
+</body>
+</html>
+ 
