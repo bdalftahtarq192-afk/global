@@ -17,4 +17,8 @@ const apps=[
 ["🌐 Pi Browser","بوابتك لتطبيقات Pi.","https://browser.pi"],
 ["👛 Pi Wallet","إرسال واستلام وإدارة Pi.","https://wallet.pi"],
 ["💬 Pi Chat","تواصل مع رواد Pi.","https://chat.pi"],
-["💡 Brainstorm","اكتش
+["💡 Brainstorm","اكتشف مشاريع Pi وانضم لفريق.","https://brainstorm.pi"],
+["✅ Pi KYC","توثيق الهوية من أجل Mainnet.","https://kyc.pi"],
+["🛠️ Develop","ابنِ وانشر تطبيق Pi.","https://develop.pi"]];
+function render(){let q=s.value.toLowerCase();document.getElementById("apps").innerHTML=apps.filter(a=>(a[0]+a[1]).toLowerCase().includes(q)).map(a=>`<a class="card" href="${a[2]}"><h2>${a[0]}</h2><p>${a[1]}</p><div>افتح الآن ←</div></a>`).join("")}
+render();</script></body></html>
