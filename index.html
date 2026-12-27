@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,47 +8,79 @@
 <style>
 body{font-family:Arial,sans-serif;background:#0f0a1e;color:#fff;margin:0;padding:24px;text-align:center}
 h1{color:#f5b301;font-size:42px;margin:20px 0 8px}
-p{color:#ddd;line-height:1.6}
-button{background:#f5b301;border:0;padding:14px 24px;border-radius:30px;font-size:17px;font-weight:bold}
-input{width:90%;max-width:480px;padding:14px;border-radius:30px;border:0;margin:24px 0;font-size:16px}
-.card{background:#1d1433;border:1px solid #3a2a63;border-radius:16px;padding:16px;margin:12px auto;max-width:520px;text-align:left}
-.card b{color:#f5b301;font-size:19px}
+p{color:#ddd;line-height:1.7}
+button{background:#f5b301;border:0;padding:14px 22px;border-radius:30px;font-size:16px;font-weight:bold;margin:6px;cursor:pointer}
+button.alt{background:#2a1d52;color:#fff;border:1px solid #f5b301}
+input{width:90%;max-width:480px;padding:14px;border-radius:30px;border:0;margin:22px 0;font-size:16px;text-align:center}
+.card{display:block;background:#1d1433;border:1px solid #3a2a63;border-radius:16px;padding:18px;margin:12px auto;max-width:520px;text-align:right;color:#fff;text-decoration:none}
+.card b{color:#f5b301;font-size:20px}
+.card span{display:block;color:#ddd;margin-top:6px;line-height:1.6}
+.small{font-size:13px;color:#aaa;margin-top:28px}
 </style>
 </head>
 <body>
-<h1>Global.pi</h1>
-<p>Discover Pi apps and services.<br>اكتشف تطبيقات وخدمات Pi بالعربي أو الإنجليزي.</p>
-<button onclick="login()">Sign in with Pi</button>
+
+<h1>🌍 Global.pi</h1>
+<p>اكتشف تطبيقات وخدمات Pi بالعربي أو الإنجليزي<br>
+Discover Pi apps and services</p>
+
+<button onclick="login()">تسجيل الدخول بـ Pi</button>
+<button class="alt" onclick="showAd()">شاهد إعلانًا لدعمنا 📺</button>
 <p id="user"></p>
-<input id="q" placeholder="Search apps... ابحث عن تطبيق" oninput="filterApps()">
+
+<input id="q" placeholder="ابحث عن تطبيق... Search apps" oninput="filterApps()">
+
 <div id="apps"></div>
+
+<p class="small">Global.pi دليل لاكتشاف تطبيقات Pi، وليس موقعًا رسميًا تابعًا لـ Pi Network.</p>
+
 <script>
 Pi.init({version:"2.0"});
+
 const apps=[
-["Pi Browser","Access Pi apps and the Pi ecosystem."],
-["Pi Wallet","Send, receive and manage your Pi."],
-["Pi Chat","Chat with Pioneers around the world."],
-["Brainstorm","Find Pi projects and join a team."],
-["Pi KYC","Verify your identity for Mainnet."],
-["Develop","Build and publish your own Pi app."]
+["🎬 Movie.pi","اكتشف الأفلام وقصصها وترشيحاتها.","https://moviepi3878.pinet.com"],
+["🏡 BNB.pi","بيوت ضيافة نوبية، فطور وسرير Bed and Breakfast.","https://bnb-nubian-guesthouses.vercel.app"],
+["🤖 اسأل مساعد Global","كلم البوت واسأله عن تطبيقات وخدمات Pi.","https://apppidoctorpi3372.pinet.com"],
+["🌐 Pi Browser","بوابتك لتطبيقات Pi داخل المتصفح.",""],
+["👛 Pi Wallet","إرسال واستلام وإدارة عملات Pi الخاصة بك.",""],
+["💬 Pi Chat","تواصل مع رواد Pi حول العالم.",""],
+["💡 Brainstorm","اكتشف مشاريع Pi وانضم لفريق.",""],
+["✅ Pi KYC","توثيق الهوية من أجل Mainnet.",""],
+["🛠️ Develop","ابنِ وانشر تطبيق Pi الخاص بك.",""]
 ];
+
 function show(list){
-document.getElementById("apps").innerHTML=list.map(a=>`<div class="card"><b>${a[0]}</b><p>${a[1]}</p></div>`).join("");
+document.getElementById("apps").innerHTML=list.map(a=>
+a[2]
+? `<a class="card" href="${a[2]}"><b>${a[0]}</b><span>${a[1]}</span><span>افتح الآن ←</span></a>`
+: `<div class="card"><b>${a[0]}</b><span>${a[1]}</span></div>`
+).join("");
 }
+
 function filterApps(){
 const q=document.getElementById("q").value.toLowerCase();
 show(apps.filter(a=>(a[0]+a[1]).toLowerCase().includes(q)));
 }
+
 async function login(){
 try{
 const auth=await Pi.authenticate(["username"],function(){});
-document.getElementById("user").textContent="Welcome, "+auth.user.username;
+document.getElementById("user").textContent="أهلًا بيك، "+auth.user.username+" 👋";
 }catch(e){
-document.getElementById("user").textContent="Open this app inside Pi Browser to sign in.";
+document.getElementById("user").textContent="افتح التطبيق من داخل Pi Browser عشان تسجل دخولك.";
 }
 }
+
+async function showAd(){
+try{
+if(Pi.Ads){await Pi.Ads.showAd("interstitial");}
+else{document.getElementById("user").textContent="الإعلان غير متاح دلوقتي.";}
+}catch(e){
+document.getElementById("user").textContent="الإعلان غير متاح دلوقتي.";
+}
+}
+
 show(apps);
 </script>
 </body>
 </html>
- 
