@@ -1,19 +1,20 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Global.pi</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<style>
-body{font-family:Arial,sans-serif;background:#0f0a1e;color:#fff;margin:0;padding:24px;text-align:center}
-h1{color:#f5b301;font-size:42px;margin:20px 0 8px}
-p{color:#ddd;line-height:1.7}
-button{background:#f5b301;border:0;padding:14px 22px;border-radius:30px;font-size:16px;font-weight:bold;margin:6px;cursor:pointer}
-button.alt{background:#2a1d52;color:#fff;border:1px solid #f5b301}
-input{width:90%;max-width:480px;padding:14px;border-radius:30px;border:0;margin:22px 0;font-size:16px;text-align:center}
-.card{display:block;background:#1d1433;border:1px solid #3a2a63;border-radius:18px;padding:20px;margin:14px auto;max-width:520px;color:#fff;text-decoration:none;text-align:right}
-.card h2{color:#f5b301;margin:0 0 8px;font-size:24px}
-.card p{margin:0}
-.open{color:#fff;margin-top:12px}
-footer{color:#aaa;font-size:14px;margin:30px 0;line
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global.pi</title><script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>body{font-family:Arial;background:#0f0a1e;color:#fff;margin:0;padding:24px;text-align:center}h1{color:#f5b301;font-size:42px}p{color:#ddd;line-height:1.7}button{background:#f5b301;border:0;padding:14px 22px;border-radius:30px;font-size:16px;font-weight:bold;margin:6px}.alt{background:#2a1d52;color:#fff;border:1px solid #f5b301}input{width:90%;max-width:480px;padding:14px;border-radius:30px;border:0;margin:22px 0;text-align:center}.card{display:block;background:#1d1433;border:1px solid #3a2a63;border-radius:18px;padding:20px;margin:14px auto;max-width:520px;color:#fff;text-decoration:none;text-align:right}.card h2{color:#f5b301;margin:0 0 8px}footer{color:#aaa;font-size:14px;margin:30px}</style></head><body>
+<h1>🌍 Global.pi</h1><p>اكتشف تطبيقات وخدمات Pi<br>Discover Pi apps and services</p>
+<button onclick="login()">تسجيل الدخول بـ Pi</button><br>
+<button class="alt" onclick="showAd()">📺 شاهد إعلانًا لدعمنا</button><p id="msg"></p>
+<input id="s" placeholder="ابحث عن تطبيق... Search" oninput="render()"><div id="apps"></div>
+<footer>Global.pi دليل لاكتشاف تطبيقات Pi، وليس موقعًا رسميًا تابعًا لـ Pi Network.</footer>
+<script>Pi.init({version:"2.0",sandbox:false});
+async function login(){try{let a=await Pi.authenticate(["username","payments"],()=>{});msg.innerText="أهلًا "+a.user.username+" 👋"}catch(e){msg.innerText="افتح الصفحة من داخل Pi Browser."}}
+async function showAd(){try{let r=await Pi.Ads.showRewardedAd();msg.innerText=r.result==="AD_REWARDED"?"شكرًا لدعمك ❤️":"لم يكتمل الإعلان."}catch(e){msg.innerText="الإعلان غير متاح دلوقتي."}}
+const apps=[
+["🎬 Movie.pi","اكتشف الأفلام وقصصها وترشيحاتها.","https://moviepi3878.pinet.com"],
+["🏠 BNB.pi","بيوت ضيافة نوبية Bed and Breakfast.","https://bnbpi1778.pinet.com"],
+["🤖 اسأل المساعد","اسأل مساعد Global.pi عن Pi.","https://apppidoctorpi3372.pinet.com"],
+["🌐 Pi Browser","بوابتك لتطبيقات Pi.","https://browser.pi"],
+["👛 Pi Wallet","إرسال واستلام وإدارة Pi.","https://wallet.pi"],
+["💬 Pi Chat","تواصل مع رواد Pi.","https://chat.pi"],
+["💡 Brainstorm","اكتش
